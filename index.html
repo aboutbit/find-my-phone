@@ -127,13 +127,13 @@
       setStatus('sending', '신호 보내는 중...');
 
       try {
-        const res = await fetch(`https://ntfy.sh/${TOPIC}`, {
+        const params = new URLSearchParams({
+          priority: 'urgent',
+          title: '📱 핸드폰 찾기',
+          tags: 'rotating_light,loudspeaker',
+        });
+        const res = await fetch(`https://ntfy.sh/${TOPIC}?${params}`, {
           method: 'POST',
-          headers: {
-            'Title': '📱 핸드폰 찾기',
-            'Priority': 'urgent',
-            'Tags': 'rotating_light,loudspeaker',
-          },
           body: '핸드폰을 찾고 있습니다! 지금 울리세요 🔔',
         });
 
